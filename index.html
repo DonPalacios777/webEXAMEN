@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Práctico - Estadística</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f8f9fa; padding: 20px; }
+        .card { margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .chart-container { position: relative; height:300px; width:100%; }
+        .stat-value { font-size: 1.5rem; font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">Análisis Estadístico de Datos</h1>
+        
+        <div class="row">
+            <!-- Medidas de Tendencia Central -->
+            <div class="col-md-4">
+                <div class="card text-center p-3">
+                    <h5>Media</h5>
+                    <p class="stat-value">9.93</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-3">
+                    <h5>Mediana</h5>
+                    <p class="stat-value">10.0</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-3">
+                    <h5>Moda</h5>
+                    <p class="stat-value">6</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Gráfica de Barras: Frecuencia Absoluta -->
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5 class="text-center">Frecuencia Absoluta (Barras)</h5>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <!-- Diagrama de Pastel: Frecuencia Relativa -->
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5 class="text-center">Frecuencia Relativa (Pastel)</h5>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Polígono de Frecuencias -->
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5 class="text-center">Polígono de Frecuencias</h5>
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+            <!-- Frecuencia Acumulada -->
+            <div class="col-md-6">
+                <div class="card p-3">
+                    <h5 class="text-center">Frecuencia Acumulada (Ojiva)</h5>
+                    <canvas id="cumChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card p-3 mt-4">
+            <h5>Tabla de Datos Analizados (Variable: Velocidad_ms)</h5>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Valor</th>
+                            <th>Frec. Absoluta</th>
+                            <th>Frec. Relativa (%)</th>
+                            <th>Frec. Acumulada</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const labels = [5, 6, 8, 9, 10, 11, 12, 13, 14];
+        const dataAbs = [2, 5, 4, 2, 3, 2, 4, 4, 4];
+        const dataRel = [6.666666666666667, 16.666666666666664, 13.333333333333334, 6.666666666666667, 10.0, 6.666666666666667, 13.333333333333334, 13.333333333333334, 13.333333333333334];
+        const dataCum = [2, 7, 11, 13, 16, 18, 22, 26, 30];
+
+        // Tabla
+        const tableBody = document.getElementById('tableBody');
+        labels.forEach((label, i) => {
+            tableBody.innerHTML += `<tr><td>${label}</td><td>${dataAbs[i]}</td><td>${dataRel[i].toFixed(2)}%</td><td>${dataCum[i]}</td></tr>`;
+        });
+
+        // Gráfica de Barras
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Frecuencia Absoluta',
+                    data: dataAbs,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            }
+        });
+
+        // Gráfica de Pastel
+        new Chart(document.getElementById('pieChart'), {
+            type: 'pie',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: dataRel,
+                    backgroundColor: [
+                        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#C9CBCF'
+                    ]
+                }]
+            }
+        });
+
+        // Polígono de Frecuencias
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Tendencia',
+                    data: dataAbs,
+                    borderColor: '#FF6384',
+                    fill: false,
+                    tension: 0.1
+                }]
+            }
+        });
+
+        // Frecuencia Acumulada
+        new Chart(document.getElementById('cumChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Acumulada',
+                    data: dataCum,
+                    borderColor: '#4BC0C0',
+                    fill: true,
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
